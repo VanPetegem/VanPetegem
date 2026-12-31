@@ -13,6 +13,8 @@
 <a href="https://www.linkedin.com/in/arthur-van-petegem-7b72b1323/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/linkedin-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/linkedin-light.svg" alt="LinkedIn" height="40"></picture></a>
 &nbsp;
 <a href="mailto:hello@avp.software"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/email-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/email-light.svg" alt="hello@avp.software" height="40"></picture></a>
+&nbsp;
+<a href="https://gravatar.com/steadyreally1d3bcc5189"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/gravatar-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/links/gravatar-light.svg" alt="Gravatar" height="40"></picture></a>
 </p>
 
 <br>
@@ -27,60 +29,13 @@
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/building-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/building-light.svg" alt="What I am building" height="40"></picture></h2>
 
-### [Volunteer Platform](https://volunteer.startglobal.org)
-
-Coordinates 600+ volunteers for START Summit x Hack. Registration, role and shift assignment, team management, and event-day check-in, built mobile-first for the 95% who are on phones.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/nextjs-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/nextjs-light.svg" alt="Next.js" title="Next.js" height="18"></picture>
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/supabase.svg" alt="Supabase" title="Supabase" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/cloudflare.svg" alt="Cloudflare" title="Cloudflare" height="18">
-
-### [Amber](https://github.com/VanPetegem/Amber)
-
-Self-hostable personal canvas. Link-in-bio, small site, notebook, blog. Content is markdown on disk, no database lock-in, AGPL-3.0.
-
-### [Hack League](https://hack-league.startglobal.org)
-
-Hackathon platform for START chapters, with chapter-run events feeding one cross-chapter season leaderboard.
-
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/svelte.svg" alt="SvelteKit" title="SvelteKit" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/supabase.svg" alt="Supabase" title="Supabase" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/cloudflare.svg" alt="Cloudflare" title="Cloudflare" height="18">
-
-### [kcal](https://github.com/VanPetegem/calorie-tracker)
-
-Ad free calorie tracker PWA built for Swiss supermarket products. Barcode scanning, nutrition label photos read by Claude, meal prep batches and adaptive targets. Runs on Workers and D1, MIT.
-
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/svelte.svg" alt="SvelteKit" title="SvelteKit" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/cloudflare.svg" alt="Cloudflare" title="Cloudflare" height="18">
-
-### [avp.software](https://avp.software)
-
-My portfolio. Astro with React islands, static output, nginx in a container on a Hetzner box.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/astro-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/astro-light.svg" alt="Astro" title="Astro" height="18"></picture>
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/react.svg" alt="React" title="React" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/nginx.svg" alt="nginx" title="nginx" height="18">
-&nbsp;
-<img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/stack/docker.svg" alt="Docker" title="Docker" height="18">
-
-<br>
-
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/toolkit-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/toolkit-light.svg" alt="Toolkit" height="40"></picture></h2>
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/toolkit-narrow-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/toolkit-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/toolkit-dark.svg">
-  <img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/toolkit-light.svg" alt="TypeScript, Java, Python, Svelte, React, Next.js, Astro, Tailwind CSS, Three.js, Supabase, Cloudflare, Docker, nginx, SQLite, Sentry, Vitest" width="100%">
-</picture>
+<p align="center">
+<a href="https://volunteer.startglobal.org"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/volunteer-platform-narrow-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/volunteer-platform-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/volunteer-platform-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/volunteer-platform-light.svg" alt="Volunteer Platform. Runs 600+ volunteers for START Summit x Hack: sign-up, roles, shifts, teams and event-day check-in. Mobile-first, since 95% are on phones. Built with Next.js, React, TypeScript, Tailwind CSS, SQLite, Cloudflare." width="832" align="top"></picture></a>
+<a href="https://hackleague.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/hack-league-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/hack-league-light.svg" alt="Hack League. Hackathon platform for START chapters. Every chapter runs its own events, and all of them feed one season leaderboard. Built with SvelteKit, TypeScript, Tailwind CSS, Supabase, Cloudflare, Sentry." width="414" align="top"></picture></a>
+<a href="https://github.com/VanPetegem/calorie-tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/kcal-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/kcal-light.svg" alt="kcal. Ad free calorie tracker for Swiss supermarket products. Scan the barcode, or let Claude read a photo of the label. Built with SvelteKit, TypeScript, Tailwind CSS, SQLite, Cloudflare." width="414" align="top"></picture></a>
+<a href="https://github.com/VanPetegem/Amber"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/amber-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/amber-light.svg" alt="Amber. A personal site you host yourself: links, pages, notebook and blog. Everything is markdown on disk, with no database lock-in. Built with SvelteKit, TypeScript, Docker." width="414" align="top"></picture></a>
+<a href="https://avp.software"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/avp-software-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/projects/avp-software-light.svg" alt="avp.software. My studio site. Static Astro with a few interactive islands, served by nginx from a container on a Hetzner box. Built with Astro, React, Three.js, Tailwind CSS, nginx, Docker." width="414" align="top"></picture></a>
+</p>
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/consistency-dark.svg"><img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/titles/consistency-light.svg" alt="Consistency" height="40"></picture></h2>
 
@@ -90,5 +45,3 @@ My portfolio. Astro with React islands, static output, nginx in a container on a
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/consistency-dark.svg">
   <img src="https://raw.githubusercontent.com/VanPetegem/VanPetegem/main/assets/consistency-light.svg" alt="One dot per day over the last twelve months, sized by contributions, with the longest streak highlighted" width="100%">
 </picture>
-
-<div align="center"><sub><a href="https://gravatar.com/steadyreally1d3bcc5189">gravatar</a></sub></div>

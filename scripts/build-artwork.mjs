@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the static README artwork: hero, link buttons, section titles,
-// affiliations and toolkit. Run by hand after editing: node scripts/build-artwork.mjs
+// affiliations and project cards. Run by hand after editing: node scripts/build-artwork.mjs
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,20 +18,20 @@ const add = (a, b) => a.map((v, i) => v + b[i]);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit = a => a.map(v => v / Math.hypot(...a));
 
-function knotMesh(tube) {
+function knotMesh(tube, rings = RINGS, sides = SIDES) {
   const at = u => {
     const r = (2 + Math.cos(1.5 * u)) * 0.5;
     return [r * Math.cos(u), r * Math.sin(u), Math.sin(1.5 * u) * 0.5];
   };
-  return Array.from({ length: RINGS }, (_, i) => {
-    const u = (i / RINGS) * 4 * Math.PI;
+  return Array.from({ length: rings }, (_, i) => {
+    const u = (i / rings) * 4 * Math.PI;
     const p = at(u);
     const q = at(u + 0.01);
     const tangent = sub(q, p);
     const b = unit(cross(tangent, add(q, p)));
     const n = unit(cross(b, tangent));
-    return Array.from({ length: SIDES }, (_, j) => {
-      const v = (j / SIDES) * 2 * Math.PI;
+    return Array.from({ length: sides }, (_, j) => {
+      const v = (j / sides) * 2 * Math.PI;
       return p.map((c, k) => c + tube * (Math.cos(v) * n[k] + Math.sin(v) * b[k]));
     });
   });
@@ -54,9 +54,9 @@ function knotPath(mesh, spin, tilt, radius) {
 }
 
 const MESH = knotMesh(0.36);
-function knot(cx, cy, radius, color) {
+function knot(cx, cy, radius, color, mesh = MESH) {
   const frames = Array.from({ length: KEYFRAMES + 1 }, (_, k) =>
-    knotPath(MESH, (k / KEYFRAMES) * ((2 * Math.PI) / 3), 0.75, radius)
+    knotPath(mesh, (k / KEYFRAMES) * ((2 * Math.PI) / 3), 0.75, radius)
   );
   return `<g class="knot" transform="translate(${cx} ${cy}) rotate(-24) scale(${1 / UNIT})" fill="none" stroke="${color}" stroke-width="${0.5 * UNIT}" stroke-opacity=".55" stroke-linejoin="round">
 <path class="still" d="${frames[0]}"/>
@@ -122,6 +122,8 @@ const ICONS = {
   site: '<g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.4 5 13 0 18.4M12 2.8c-5 5.4-5 13 0 18.4"/></g>',
   linkedin:
     '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>',
+  gravatar:
+    '<path fill="currentColor" d="M12 0c-1.326 0-2.4 1.074-2.4 2.4v8.4c0 1.324 1.074 2.398 2.4 2.398s2.4-1.074 2.4-2.398V5.21c2.795.99 4.799 3.654 4.799 6.789 0 3.975-3.225 7.199-7.199 7.199S4.801 15.975 4.801 12c0-1.989.805-3.789 2.108-5.091.938-.938.938-2.458 0-3.396s-2.458-.938-3.396 0C1.344 5.686 0 8.686 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12S18.627 0 12 0"/>',
   mail: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m2.6 6 9.4 7.4L21.4 6"/></g>',
 };
 
@@ -129,6 +131,7 @@ for (const [name, icon, label] of [
   ['site', 'site', 'avp.software'],
   ['linkedin', 'linkedin', 'LinkedIn'],
   ['email', 'mail', 'hello@avp.software'],
+  ['gravatar', 'gravatar', 'Gravatar'],
 ]) {
   const w = Math.ceil(measure(label, 14, 'medium') + 58);
   await save(`links/${name}`, t =>
@@ -139,7 +142,6 @@ ${text(label, 41, 25, 14, { font: 'medium', fill: t.ink })}`));
 
 for (const [name, label] of [
   ['building', 'What I am building'],
-  ['toolkit', 'Toolkit'],
   ['consistency', 'Consistency'],
 ]) {
   const w = Math.ceil(measure(label, 30, 'display') + 4);
@@ -181,24 +183,155 @@ for (const [file, name, role, maxH] of [
     ].join('\n')));
 }
 
-const STACK = [
-  ['typescript', 'TypeScript'], ['java', 'Java'], ['python', 'Python'], ['svelte', 'Svelte'],
-  ['react', 'React'], ['nextjs', 'Next.js'], ['astro', 'Astro'], ['tailwindcss', 'Tailwind'],
-  ['threejs', 'Three.js'], ['supabase', 'Supabase'], ['cloudflare', 'Cloudflare'], ['docker', 'Docker'],
-  ['nginx', 'nginx'], ['sqlite', 'SQLite'], ['sentry', 'Sentry'], ['vitest', 'Vitest'],
+// ---------- project cards ----------
+
+// Every card is one link, so each names where it goes. Only public targets:
+// private repos point to their live site instead.
+
+const CARD = { w: 414, h: 372, inset: 5, pad: 24, art: 148 };
+const WIDE = { w: 832, h: 300 };
+
+const CARD_CSS = `<style>
+.on{animation:on 9s ease-out infinite both}
+@keyframes on{0%{opacity:.18}6%,92%{opacity:1}100%{opacity:.18}}
+.scan{animation:scan 4.5s ease-in-out infinite alternate}
+@keyframes scan{to{transform:translateX(176px)}}
+.bar{transform-box:fill-box;transform-origin:left;animation:bar 7s cubic-bezier(.2,.8,.2,1) infinite alternate}
+@keyframes bar{0%{transform:scaleX(.35)}45%,100%{transform:scaleX(1)}}
+.type{transform-box:fill-box;transform-origin:left;animation:type 8s ease-out infinite both}
+@keyframes type{0%{transform:scaleX(.01);opacity:1}12%,94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.still{display:none}
+@media (prefers-reduced-motion:reduce){.on,.scan,.bar,.type{animation:none}.still{display:inline}.spin{display:none}}
+</style>`;
+
+const rect = (x, y, w, h, fill, extra = '') =>
+  `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}"${extra}/>`;
+
+// Small drawings of what each project does, centred on (cx, cy).
+const ART = {
+  // 600 dots, one per volunteer, checking in column by column.
+  volunteers(t, cx, cy, wide) {
+    const [cols, rows, pitch] = wide ? [30, 20, 11] : [50, 12, 7.2];
+    return Array.from({ length: cols }, (_, c) => {
+      const dots = Array.from({ length: rows }, (_, r) => {
+        const x = cx + (c - (cols - 1) / 2) * pitch;
+        const y = cy + (r - (rows - 1) / 2) * pitch;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(pitch * 0.27).toFixed(1)}"/>`;
+      });
+      return `<g class="on" fill="${t.ink}" style="animation-delay:${((c / cols) * 4).toFixed(2)}s">${dots.join('')}</g>`;
+    }).join('\n');
+  },
+  // A markdown file being written.
+  amber(t, cx, cy) {
+    const [x, y] = [cx - 80, cy - 52];
+    const lines = [[34, 78, 9, t.ink], [0, 132, 4, t.soft], [0, 118, 4, t.soft], [0, 126, 4, t.soft], [0, 64, 4, t.soft]];
+    return [
+      `<rect x="${x}" y="${y}" width="160" height="120" rx="8" fill="none" stroke="${t.line}" stroke-width="1.5"/>`,
+      `<g stroke="${t.ink}" stroke-width="2.2" stroke-linecap="round" transform="translate(${x + 15} ${y + 16})"><path d="M5 0 2 15M13 0 10 15M0 5h15M-1 10.5h15"/></g>`,
+      ...lines.map(([dx, w, h, fill], i) =>
+        rect(x + 14 + dx, y + (i ? 34 + i * 15 : 19), w, h, fill, ` rx="${h / 2}" class="type" style="animation-delay:${(i * 0.45).toFixed(2)}s"`)),
+    ].join('\n');
+  },
+  // A season table filling up. Bars grow in step so the ranking always holds.
+  league(t, cx, cy) {
+    return [250, 214, 186, 142, 104].map((w, i) => {
+      const y = cy - 58 + i * 24;
+      return text(String(i + 1), cx - 142, y + 13, 14, { font: 'display', fill: i ? t.muted : t.ink }) +
+        rect(cx - 122, y, 264, 16, t.idle, ' rx="8" opacity=".45"') +
+        rect(cx - 122, y, w, 16, i ? t.soft : t.ink, ' rx="8" class="bar"');
+    }).join('\n');
+  },
+  // A barcode under a scan line.
+  barcode(t, cx, cy) {
+    const widths = [2, 1, 3, 1, 1, 4, 2, 1, 1, 3, 2, 1, 4, 1, 2, 3, 1, 1, 2, 4, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 4, 1, 2, 1, 3, 1, 1, 2, 3, 1, 2];
+    const k = 176 / widths.reduce((a, b) => a + b);
+    let x = cx - 88;
+    const bars = widths.map((w, i) => {
+      const out = i % 2 ? '' : rect(x, cy - 46, w * k, i < 3 || i > widths.length - 4 ? 100 : 88, t.ink);
+      x += w * k;
+      return out;
+    });
+    return `${bars.join('')}\n${rect(cx - 89, cy - 58, 2, 124, '#E5484D', ' rx="1" class="scan"')}`;
+  },
+  // The wireframe from the site itself.
+  knot: (t, cx, cy) => knot(cx, cy, 40, t.ink, knotMesh(0.36, 84, 8)),
+};
+
+const PROJECTS = [
+  {
+    id: 'volunteer-platform', name: 'Volunteer Platform', to: 'volunteer.startglobal.org', short: 'Live site', art: 'volunteers', wide: true,
+    about: 'Runs 600+ volunteers for START Summit x Hack: sign-up, roles, shifts, teams and event-day check-in. Mobile-first, since 95% are on phones.',
+    stack: ['nextjs', 'react', 'typescript', 'tailwindcss', 'sqlite', 'cloudflare'],
+  },
+  {
+    id: 'hack-league', name: 'Hack League', to: 'hackleague.org', art: 'league',
+    about: 'Hackathon platform for START chapters. Every chapter runs its own events, and all of them feed one season leaderboard.',
+    stack: ['svelte', 'typescript', 'tailwindcss', 'supabase', 'cloudflare', 'sentry'],
+  },
+  {
+    id: 'kcal', name: 'kcal', to: 'GitHub', art: 'barcode',
+    about: 'Ad free calorie tracker for Swiss supermarket products. Scan the barcode, or let Claude read a photo of the label.',
+    stack: ['svelte', 'typescript', 'tailwindcss', 'sqlite', 'cloudflare'],
+  },
+  {
+    id: 'amber', name: 'Amber', to: 'GitHub', art: 'amber',
+    about: 'A personal site you host yourself: links, pages, notebook and blog. Everything is markdown on disk, with no database lock-in.',
+    stack: ['svelte', 'typescript', 'docker'],
+  },
+  {
+    id: 'avp-software', name: 'avp.software', to: 'avp.software', art: 'knot',
+    about: 'My studio site. Static Astro with a few interactive islands, served by nginx from a container on a Hetzner box.',
+    stack: ['astro', 'react', 'threejs', 'tailwindcss', 'nginx', 'docker'],
+  },
 ];
 
-function toolkit(t, mode, w, cols) {
-  const cw = w / cols;
-  const ch = 104;
-  const cells = STACK.map(([file, name], i) => {
-    const cx = cw * ((i % cols) + 0.5);
-    const cy = ch * Math.floor(i / cols) + 38;
-    return `<g class="float" style="animation-delay:${(-(i % cols) * 0.45 - Math.floor(i / cols) * 0.9).toFixed(2)}s">${logo(`stack/${file}`, mode, cx, cy, 46, 38)}</g>
-${text(name, cx, cy + 42, 13, { fill: t.muted, anchor: 'middle' })}`;
-  });
-  return svg(w, ch * Math.ceil(STACK.length / cols), `Toolkit: ${STACK.map(s => s[1]).join(', ')}`,
-    `<style>.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.float{animation:none}}</style>\n${cells.join('\n')}`);
+function wrap(str, size, width) {
+  const lines = [''];
+  for (const word of str.split(' ')) {
+    const next = lines.at(-1) ? `${lines.at(-1)} ${word}` : word;
+    if (measure(next, size) <= width) lines[lines.length - 1] = next;
+    else lines.push(word);
+  }
+  return lines;
 }
-await save('toolkit', (t, mode) => toolkit(t, mode, 860, 8));
-await save('toolkit-narrow', (t, mode) => toolkit(t, mode, 400, 4));
+
+function stackRow(stack, mode, x, cy) {
+  return stack.map((file, i) => logo(`stack/${file}`, mode, x + 13 + i * 38, cy, 26, 22)).join('\n');
+}
+
+function goesTo(label, t, right, y) {
+  return `<path d="M${right - 9} ${y}l9-9m-7.5 0h7.5v7.5" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+${text(label, right - 16, y, 13, { font: 'medium', fill: t.muted, anchor: 'end' })}`;
+}
+
+function card(p, t, mode, wide) {
+  const { inset, pad, art } = CARD;
+  const { w, h } = wide ? WIDE : CARD;
+  const x = inset + pad;
+  const right = w - inset - pad;
+  const split = wide ? 400 : right; // text column ends here
+  const size = wide ? 15.5 : 15;
+  const lines = wrap(p.about, size, split - x);
+  if (!wide && lines.length > 3) throw new Error(`${p.name}: description runs over three lines`);
+  const titleY = wide ? 66 : inset + art + 62;
+  const label = `${p.name}: ${p.about}`;
+  const to = wide ? p.to : (p.short ?? p.to);
+  return svg(w, h, label, [
+    CARD_CSS,
+    `<rect x="${inset}" y="${inset}" width="${w - 2 * inset}" height="${h - 2 * inset}" rx="14" fill="${t.ink}" fill-opacity=".025" stroke="${t.line}"/>`,
+    ART[p.art](t, wide ? 616 : w / 2, wide ? h / 2 : inset + 22 + art / 2, wide),
+    text(p.name, x, titleY, wide ? 34 : 28, { font: 'display', fill: t.ink }),
+    ...lines.map((line, i) => text(line, x, titleY + 32 + i * 22, size, { fill: t.muted })),
+    stackRow(p.stack, mode, x, h - inset - 32),
+    wide
+      ? goesTo(to, t, x + measure(to, 13, 'medium') + 16, h - inset - 66)
+      : goesTo(to, t, right, h - inset - 27),
+  ].join('\n'));
+}
+
+for (const p of PROJECTS) {
+  if (p.wide) {
+    await save(`projects/${p.id}`, (t, mode) => card(p, t, mode, true));
+    await save(`projects/${p.id}-narrow`, (t, mode) => card(p, t, mode, false));
+  } else await save(`projects/${p.id}`, (t, mode) => card(p, t, mode, false));
+}

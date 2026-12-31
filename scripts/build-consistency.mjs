@@ -57,7 +57,7 @@ async function fetchAllDays(user) {
     const seen = parseCalendar(await fetchYear(user, y), counts);
     if (seen === 0) throw new Error(`parsed zero days for ${y}; page markup changed`);
   }
-  return { counts, createdYear };
+  return counts;
 }
 
 const iso = d => d.toISOString().slice(0, 10);
@@ -121,7 +121,7 @@ function calendar(s, months) {
   return { days, months: [...totals.values()], cols: days.at(-1).col + 1 };
 }
 
-function render(s, t, createdYear, { w, months, narrow }) {
+function render(s, t, { w, months, narrow }) {
   const pad = 20;
   const cal = calendar(s, months);
   const year = calendar(s, 12).days.reduce((sum, d) => sum + d.n, 0);
@@ -157,9 +157,8 @@ function render(s, t, createdYear, { w, months, narrow }) {
   const stats = [
     [String(s.current.length), 'current streak'],
     [num(year), 'last 12 months'],
-    [num(s.total), `since ${createdYear}`],
   ].map(([v, l], i) =>
-    narrow ? stat(v, l, pad + i * 126, 152, 'start') : stat(v, l, w - pad - (2 - i) * 132, 74, 'end')
+    narrow ? stat(v, l, pad + i * 126, 152, 'start') : stat(v, l, w - pad - (1 - i) * 132, 74, 'end')
   );
 
   const streak = String(s.longest.length);
@@ -176,7 +175,7 @@ function render(s, t, createdYear, { w, months, narrow }) {
   const note = narrow ? 'Bigger dot, busier day' : 'One dot per day. Bigger dot, busier day.';
 
   return svg(w, Math.ceil(legendY + 14),
-    `${streak} day longest streak, ${s.current.length} day current streak, ${num(s.total)} contributions since ${createdYear}. ` +
+    `${streak} day longest streak, ${s.current.length} day current streak, ${num(year)} contributions in the last 12 months. ` +
       `By month: ${cal.months.map(m => `${m.name} ${num(m.total)}`).join(', ')}.`,
     `<style>
 .wave{animation:wave 9s ease-in-out infinite}
@@ -195,10 +194,10 @@ ${keys.join('\n')}
 ${text(note, w - pad, legendY, 12, { fill: t.muted, anchor: 'end' })}`);
 }
 
-const { counts, createdYear } = await fetchAllDays(USER);
+const counts = await fetchAllDays(USER);
 const s = summarise(counts);
 
-await save('consistency', t => render(s, t, createdYear, { w: 860, months: 12, narrow: false }));
-await save('consistency-narrow', t => render(s, t, createdYear, { w: 400, months: 6, narrow: true }));
+await save('consistency', t => render(s, t, { w: 860, months: 12, narrow: false }));
+await save('consistency-narrow', t => render(s, t, { w: 400, months: 6, narrow: true }));
 
 console.log(`${USER}: ${s.total} contributions, current ${s.current.length}d, longest ${s.longest.length}d`);
