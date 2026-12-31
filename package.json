@@ -1,0 +1,12 @@
+{
+  "name": "vanpetegem-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "artwork": "node scripts/build-artwork.mjs",
+    "consistency": "node scripts/build-consistency.mjs"
+  },
+  "dependencies": {
+    "fontkit": "^2.0.4"
+  }
+}

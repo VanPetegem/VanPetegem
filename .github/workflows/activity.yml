@@ -1,4 +1,4 @@
-name: Refresh activity and streak cards
+name: Refresh consistency graph
 
 on:
   schedule:
@@ -8,8 +8,9 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/build-activity.mjs
-      - scripts/build-streak.mjs
+      - scripts/build-consistency.mjs
+      - scripts/svg.mjs
+      - package-lock.json
       - .github/workflows/activity.yml
 
 permissions:
@@ -29,12 +30,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build charts
+      - run: npm ci
+
+      - name: Build graph
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          node scripts/build-activity.mjs
-          node scripts/build-streak.mjs
+        run: node scripts/build-consistency.mjs
 
       - name: Commit if changed
         run: |
@@ -45,5 +46,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git commit -m "Refresh activity and streak cards"
+          git commit -m "Refresh consistency graph"
           git push
