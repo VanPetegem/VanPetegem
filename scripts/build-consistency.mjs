@@ -186,8 +186,8 @@ function render(s, t, createdYear, { w, months, narrow }) {
 @media (prefers-reduced-motion:reduce){.wave,.now{animation:none}}
 </style>
 ${text(streak, pad - 3, 84, 88, { font: 'display', fill: t.ink })}
-${text('days, longest', afterStreak, 62, 17, { font: 'medium', fill: t.ink })}
-${text('streak', afterStreak, 83, 17, { font: 'medium', fill: t.ink })}
+${text('days', afterStreak, 62, 17, { font: 'medium', fill: t.ink })}
+${text('longest streak', afterStreak, 83, 17, { font: 'medium', fill: t.ink })}
 ${stats.join('\n')}
 ${columns.map((c, i) => `<g class="wave" style="animation-delay:${(i * (3.2 / cal.cols)).toFixed(2)}s">${c.join('')}</g>`).join('\n')}
 ${labels.join('\n')}
