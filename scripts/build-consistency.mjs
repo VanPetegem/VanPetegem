@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds assets/consistency-*.svg: one dot per day, sized by contributions,
-// with the current streak in full ink. Refreshed daily by the workflow.
+// with the longest streak in full ink. Refreshed daily by the workflow.
+// The longest streak leads because it cannot collapse after one missed day.
 //
 // Self-hosted on purpose. Third party streak cards are rate limited and their
 // images are frequently dropped by GitHub's camo proxy. The source is the
@@ -133,7 +134,7 @@ function render(s, t, createdYear, { w, months, narrow }) {
   const rMax = pitch * 0.46;
   const radius = n => (n === 0 ? 1 : Math.max(1.7, rMax * Math.sqrt(Math.min(n, cap) / cap)));
 
-  const inStreak = d => s.current.length > 0 && d.date >= s.current.start && d.date <= s.current.end;
+  const inStreak = d => s.longest.length > 0 && d.date >= s.longest.start && d.date <= s.longest.end;
   const columns = Array.from({ length: cal.cols }, () => []);
   for (const d of cal.days) {
     const fill = d.n === 0 ? t.idle : inStreak(d) ? t.ink : t.soft;
@@ -154,18 +155,18 @@ function render(s, t, createdYear, { w, months, narrow }) {
   const stat = (value, label, x, y, anchor) =>
     text(value, x, y, 30, { font: 'display', fill: t.ink, anchor }) + text(label, x, y + 22, 13, { fill: t.muted, anchor });
   const stats = [
-    [String(s.longest.length), 'longest streak'],
+    [String(s.current.length), 'current streak'],
     [num(year), 'last 12 months'],
     [num(s.total), `since ${createdYear}`],
   ].map(([v, l], i) =>
     narrow ? stat(v, l, pad + i * 126, 152, 'start') : stat(v, l, w - pad - (2 - i) * 132, 74, 'end')
   );
 
-  const streak = String(s.current.length);
+  const streak = String(s.longest.length);
   const afterStreak = pad + measure(streak, 88, 'display') + 14;
 
   const legendY = base + 74;
-  const legend = [[t.ink, 'Current streak'], [t.soft, 'Earlier']];
+  const legend = [[t.ink, 'Longest streak'], [t.soft, 'Other days']];
   let lx = pad;
   const keys = legend.map(([fill, label]) => {
     const out = `<circle cx="${lx + 5}" cy="${legendY - 4}" r="5" fill="${fill}"/>${text(label, lx + 16, legendY, 12, { fill: t.muted })}`;
@@ -175,7 +176,7 @@ function render(s, t, createdYear, { w, months, narrow }) {
   const note = narrow ? 'Bigger dot, busier day' : 'One dot per day. Bigger dot, busier day.';
 
   return svg(w, Math.ceil(legendY + 14),
-    `${streak} day current streak, ${s.longest.length} day longest streak, ${num(s.total)} contributions since ${createdYear}. ` +
+    `${streak} day longest streak, ${s.current.length} day current streak, ${num(s.total)} contributions since ${createdYear}. ` +
       `By month: ${cal.months.map(m => `${m.name} ${num(m.total)}`).join(', ')}.`,
     `<style>
 .wave{animation:wave 9s ease-in-out infinite}
@@ -185,7 +186,7 @@ function render(s, t, createdYear, { w, months, narrow }) {
 @media (prefers-reduced-motion:reduce){.wave,.now{animation:none}}
 </style>
 ${text(streak, pad - 3, 84, 88, { font: 'display', fill: t.ink })}
-${text('day', afterStreak, 62, 17, { font: 'medium', fill: t.ink })}
+${text('days, longest', afterStreak, 62, 17, { font: 'medium', fill: t.ink })}
 ${text('streak', afterStreak, 83, 17, { font: 'medium', fill: t.ink })}
 ${stats.join('\n')}
 ${columns.map((c, i) => `<g class="wave" style="animation-delay:${(i * (3.2 / cal.cols)).toFixed(2)}s">${c.join('')}</g>`).join('\n')}
